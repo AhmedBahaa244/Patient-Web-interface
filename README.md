@@ -55,7 +55,7 @@ A simple **Flask-based web application** to manage patient records. The system a
 
 3. Run the application:  
    ```bash
-   python app.py
+   python main.py
    ```  
 
 4. Access the application in your browser at:  
@@ -70,7 +70,7 @@ A simple **Flask-based web application** to manage patient records. The system a
 ```plaintext
 patient-management-system/
 │
-├── app.py               # Main application file
+├── main.py              # Main application file
 ├── signup.py            # FlaskForm classes for Signup and Search
 ├── templates/           # HTML templates for rendering
 │   ├── main.html        # Main page
@@ -114,3 +114,16 @@ patient-management-system/
 ## License  
 
 This project is licensed under the MIT License.  
+
+---
+
+## Deployment (added on this fork)
+
+The application above is the team's. What I added is the deployment side:
+
+- `project/Dockerfile`: `python:3.11-alpine`, installs `requirements.txt` and runs `main.py` on port 8000.
+- `k8s/app.yaml`: a Deployment and a NodePort Service (nodePort 32000) for the app.
+- `terraform/`: an Ubuntu host with a security group open on 80 and 443, with minikube installed on it.
+- `.github/workflows/cicd.yml`: on every push to `main` it runs flake8 and pytest, builds and pushes the image to Docker Hub tagged with the run number, then SSHes into the host, installs minikube and applies the manifest.
+
+The app is not deployed anywhere at the moment.
